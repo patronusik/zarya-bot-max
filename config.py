@@ -1,32 +1,17 @@
 import os
 
-CHANNEL_ID = -69234510676074  # ← ID
 MAX_BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 
 # --- ССЫЛКИ ---
-CHANNEL_URL = "https://max.ru/id3015027040_gos"  # ← ссылка на группу
 SITE_URL = "http://www.zarya-kaspiya.ru/"
 VK_URL = "https://vk.ru/zkastrakhan"
 PRICE_URL = "http://www.zarya-kaspiya.ru/wp-content/uploads/2026/02/prejskurant-czen-na-okazanie-platnyh-uslug-v-sportivnom-sooruzhenii-dvorecz-sporta-dejstvuet-s-01.01.2026-g-1.pdf"
 FEEDBACK_URL = "https://pos.gosuslugi.ru/landing/"
 
 # --- ТЕКСТЫ ---
-TEXT_SUBSCRIBE = (
-    "Для того чтобы пользоваться разделами бота, необходимо подписаться на сообщество\n"
-    "ГАУ АО «РЦСП по гандболу «Заря Каспия» в MAX.\n\n"
-    "Для этого нажмите «Открыть канал» или перейдите по ссылке:\n"
-    f"{CHANNEL_URL}\n\n"
-    "Затем вернитесь в чат-бот и нажмите «Я подписан»."
-)
-
-TEXT_NOT_SUBSCRIBED = (
-    "К сожалению, не нашли Вас в списке подписчиков! "
-    "Для работы с ботом необходимо подписаться на сообщество «Заря Каспия»."
-)
-
 TEXT_WELCOME = (
-    "Добро пожаловать в чат-бот ГАУ АО «РЦСП по гандболу „Заря Каспия“»!\n\n"
+    "Добро пожаловать в чат-бот ГАУ АО «РЦСП по гандболу «Заря Каспия»!\n\n"
     "Выберите нужную категорию:"
 )
 
