@@ -1,18 +1,17 @@
 from config import (
-    TEXT_WELCOME, TEXT_NOT_SUBSCRIBED,
+    TEXT_WELCOME,
     TEXT_HISTORY, TEXT_ADDRESSES, TEXT_PAID_SERVICES,
     TEXT_FAQ_MENU, TEXT_FAQ_KIDS, TEXT_CONTACTS,
     TEXT_CHAMP_MENU, CHAMP_SCHEDULE,
     TEXT_YOUTH_MENU, YOUTH_SCHEDULE,
 )
 from keyboards import (
-    main_menu_kb, back_to_menu_kb, subscribe_kb,
+    main_menu_kb, back_to_menu_kb,
     faq_kb, back_to_faq_kb,
     paid_services_kb,
     championship_menu_kb, back_to_champ_kb,
     youth_menu_kb, back_to_youth_kb,
 )
-from handlers.start import is_user_subscribed
 
 
 def register(dp, bot):
@@ -33,38 +32,10 @@ def register(dp, bot):
 
         payload = cb.payload
 
-        # --- ПОДПИСКА ---
-        if payload == "check_sub":
-            subscribed = await is_user_subscribed(user_id)
-            if subscribed:
-                await bot.send_message(
-                    user_id=user_id,
-                    text=TEXT_WELCOME,
-                    reply_markup=main_menu_kb,
-                    format="markdown"
-                )
-            else:
-                await bot.send_message(
-                    user_id=user_id,
-                    text=TEXT_NOT_SUBSCRIBED,
-                    reply_markup=subscribe_kb
-                )
-            return
-
-        # --- НА ГЛАВНУЮ (без проверки подписки) ---
+        # --- НА ГЛАВНУЮ ---
         if payload == "back_to_menu":
             await bot.send_message(user_id=user_id, text=TEXT_WELCOME,
                                    reply_markup=main_menu_kb, format="markdown")
-            return
-
-        # --- ДЛЯ ВСЕХ ОСТАЛЬНЫХ ДЕЙСТВИЙ — ПРОВЕРКА ПОДПИСКИ ---
-        subscribed = await is_user_subscribed(user_id)
-        if not subscribed:
-            await bot.send_message(
-                user_id=user_id,
-                text=TEXT_NOT_SUBSCRIBED,
-                reply_markup=subscribe_kb
-            )
             return
 
         # --- ИСТОРИЯ КЛУБА ---
